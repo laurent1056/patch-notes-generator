@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patch Notes → Player Changelog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #13161b;
+    --surface2: #1c2028;
+    --surface3: #242830;
+    --border: #2c3140;
+    --border2: #363d50;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --muted2: #8892a4;
+    --green: #4ade80;
+    --green-dim: #166534;
+    --blue: #60a5fa;
+    --blue-dim: #1e3a5f;
+    --amber: #fbbf24;
+    --amber-dim: #78350f;
+    --red: #f87171;
+    --purple: #c084fc;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'Space Grotesk', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* scanline overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* HEADER */
+  header {
+    padding: 44px 0 36px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .header-left {}
+
+  .version-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .version-tag::before {
+    content: '▶';
+    font-size: 8px;
+    animation: blink 1.4s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  h1 .arrow {
+    color: var(--green);
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted2);
+    margin-top: 12px;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  /* GAME TYPE PILLS */
+  .game-type-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .game-pill input[type="radio"] { display: none; }
+
+  .game-pill label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted2);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: var(--body);
+  }
+
+  .game-pill label:hover {
+    border-color: var(--border2);
+    color: var(--text);
+  }
+
+  .game-pill input:checked + label {
+    background: var(--green-dim);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* SECTION HEADERS */
+  .sec {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 32px 0 14px;
+  }
+
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .sec-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted2);
+  }
+
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* FORM */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label.field-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  label.field-label .req { color: var(--amber); }
+
+  input[type="text"], textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 13px;
+    font-family: var(--body);
+    font-size: 14px;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    width: 100%;
+    resize: vertical;
+  }
+
+  input[type="text"]::placeholder,
+  textarea::placeholder {
+    color: #2c3140;
+    font-size: 13px;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--green);
+    background: var(--surface2);
+  }
+
+  /* PATCH NOTES BIG INPUT */
+  #raw-notes {
+    min-height: 220px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted2);
+    background: var(--surface);
+    border-color: var(--border2);
+  }
+
+  #raw-notes:focus {
+    color: var(--text);
+    border-color: var(--green);
+  }
+
+  /* CHANGE TYPE TAGS */
+  .change-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag-check input { display: none; }
+
+  .tag-check label {
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+
+  .tag-check.new input:checked + label { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+  .tag-check.fix input:checked + label { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+  .tag-check.balance input:checked + label { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+  .tag-check.remove input:checked + label { background: rgba(248,113,113,0.12); border-color: var(--red); color: var(--red); }
+  .tag-check.event input:checked + label { background: rgba(192,132,252,0.12); border-color: var(--purple); color: var(--purple); }
+  .tag-check label:hover { border-color: var(--border2); color: var(--muted2); }
+
+  /* GENERATE BUTTON */
+  .gen-btn {
+    margin-top: 32px;
+    width: 100%;
+    padding: 16px;
+    background: var(--green);
+    color: #0d0f12;
+    border: none;
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .gen-btn:hover:not(:disabled) {
+    background: #6ee7a0;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px rgba(74,222,128,0.2);
+  }
+
+  .gen-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .gen-btn .spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(13,15,18,0.3);
+    border-top-color: #0d0f12;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gen-btn.loading .btn-text { display: none; }
+  .gen-btn.loading .spinner { display: block; }
+
+  /* ERROR */
+  .error-box {
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.3);
+    border-radius: 4px;
+    padding: 12px 16px;
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-top: 14px;
+    display: none;
+  }
+
+  /* OUTPUT */
+  #output-section {
+    display: none;
+    margin-top: 60px;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .output-title {
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--green);
+  }
+
+  .output-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* SPLIT PANELS */
+  .split-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .panel-title.green { color: var(--green); }
+  .panel-title.blue { color: var(--blue); }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 12px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .copy-btn:hover { border-color: var(--green); color: var(--green); }
+
+  .panel-body {
+    padding: 20px;
+  }
+
+  /* Changelog post styles */
+  .changelog-title {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .changelog-version {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .changelog-intro {
+    font-size: 14px;
+    color: var(--muted2);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .change-section {
+    margin-bottom: 18px;
+  }
+
+  .change-section-title {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  .change-section-title.new { background: var(--green-dim); color: var(--green); }
+  .change-section-title.fix { background: var(--blue-dim); color: var(--blue); }
+  .change-section-title.balance { background: var(--amber-dim); color: var(--amber); }
+  .change-section-title.remove { background: rgba(248,113,113,0.12); color: var(--red); }
+  .change-section-title.event { background: rgba(192,132,252,0.12); color: var(--purple); }
+
+  .change-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .change-list li {
+    font-size: 13px;
+    color: #c8d0dc;
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .change-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .changelog-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* SOCIAL THREAD */
+  .tweet-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tweet {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .tweet:last-child { border-bottom: none; }
+
+  .tweet-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .tweet-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 400;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .tweet-char {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .tweet-char.over { color: var(--red); }
+
+  .thread-connector {
+    width: 1px;
+    height: 12px;
+    background: var(--border);
+    margin-left: 6px;
+  }
+
+  /* HIGHLIGHT STAT BAR */
+  .stat-bar {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-chip-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .stat-chip-val {
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--green);
+  }
+
+  footer {
+    margin-top: 72px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  footer a { color: var(--green); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .split-panels { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="header-left">
+      <div class="version-tag">Live Service Tools · App 03 of 05</div>
+      <h1>PATCH NOTES<br><span class="arrow">→</span> PLAYER POST</h1>
+      <p class="subtitle">Paste raw dev notes. Get a player-friendly community post and a ready-to-post social thread in seconds.</p>
+    </div>
+  </header>
+
+  <!-- GAME TYPE -->
+  <div class="sec">
+    <span class="sec-num">01</span>
+    <span class="sec-title">Game / Product Type</span>
+    <span class="sec-line"></span>
+  </div>
+
+  <div class="game-type-row">
+    <div class="game-pill">
+      <input type="radio" name="game-type" id="gt-card" value="trading card / digital collectible game (like Topps MLB or NFL Digital)" checked>
+      <label for="gt-card">🃏 Trading Card / Collectible</label>
+    </div>
+    <div class="game-pill">
+      <input type="radio" name="game-type" id="gt-mobile" value="mobile game">
+      <label for="gt-mobile">📱 Mobile Game</label>
+    </div>
+    <div class="game-pill">
+      <input type="radio" name="game-type" id="gt-pc" value="PC or console live service game">
+      <label for="gt-pc">🖥️ PC / Console Live Service</label>
+    </div>
+    <div class="game-pill">
+      <input type="radio" name="game-type" id="gt-saas" value="SaaS product or web application">
+      <label for="gt-saas">⚙️ SaaS / Web App</label>
+    </div>
+  </div>
+
+  <!-- BASICS -->
+  <div class="sec">
+    <span class="sec-num">02</span>
+    <span class="sec-title">Release Details</span>
+    <span class="sec-line"></span>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="field-label">Game / Product Name <span class="req">*</span></label>
+      <input type="text" id="game-name" placeholder="e.g. Topps MLB BUNT, Warzone, Linear">
+    </div>
+    <div class="form-group">
+      <label class="field-label">Version / Update Name</label>
+      <input type="text" id="version" placeholder="e.g. v4.2.1 or Season 3 Update">
+    </div>
+    <div class="form-group">
+      <label class="field-label">Release Date</label>
+      <input type="text" id="release-date" placeholder="e.g. March 5, 2026">
+    </div>
+    <div class="form-group">
+      <label class="field-label">Community Platform</label>
+      <input type="text" id="platform" placeholder="e.g. Discord, Reddit, in-app, forums">
+    </div>
+  </div>
+
+  <!-- CHANGE TYPES -->
+  <div class="sec">
+    <span class="sec-num">03</span>
+    <span class="sec-title">What's in this update? (select all that apply)</span>
+    <span class="sec-line"></span>
+  </div>
+
+  <div class="change-tags">
+    <div class="tag-check new">
+      <input type="checkbox" id="ct-new" checked>
+      <label for="ct-new">✦ New Content</label>
+    </div>
+    <div class="tag-check fix">
+      <input type="checkbox" id="ct-fix" checked>
+      <label for="ct-fix">⬡ Bug Fixes</label>
+    </div>
+    <div class="tag-check balance">
+      <input type="checkbox" id="ct-balance">
+      <label for="ct-balance">⇌ Balance Changes</label>
+    </div>
+    <div class="tag-check remove">
+      <input type="checkbox" id="ct-remove">
+      <label for="ct-remove">✕ Removals / Deprecations</label>
+    </div>
+    <div class="tag-check event">
+      <input type="checkbox" id="ct-event">
+      <label for="ct-event">★ Limited Event</label>
+    </div>
+  </div>
+
+  <!-- RAW NOTES -->
+  <div class="sec">
+    <span class="sec-num">04</span>
+    <span class="sec-title">Raw Patch Notes <span style="color:var(--amber)">*</span></span>
+    <span class="sec-line"></span>
+  </div>
+
+  <textarea id="raw-notes" placeholder="Paste your raw dev notes here — messy, technical, bullet points, prose, whatever format. Examples:
+
+- Fixed crash when opening pack on iOS 17.2
+- New Series 5 Diamond cards (Ohtani, Judge) dropping Friday
+- Reduced trade cooldown from 48h to 24h
+- MLBPA licensing updated for 2026 rosters
+- Push notification opt-in prompt added post-onboarding
+- Removed legacy Flash Contest format (EOL)
+- Season 3 Pass: 40 tiers, exclusive Stadium Background reward at T30"></textarea>
+
+  <div class="form-row" style="margin-top: 12px;">
+    <div class="form-group">
+      <label class="field-label">Social Handle / Account Name</label>
+      <input type="text" id="social-handle" placeholder="e.g. @ToppsMLBBUNT">
+    </div>
+    <div class="form-group">
+      <label class="field-label">One Thing to Hype Most</label>
+      <input type="text" id="hero-item" placeholder="e.g. Diamond Ohtani card dropping Friday">
+    </div>
+  </div>
+
+  <div class="error-box" id="error-box"></div>
+
+  <button class="gen-btn" id="gen-btn" onclick="generate()">
+    <span class="btn-text">GENERATE CHANGELOG + THREAD →</span>
+    <div class="spinner"></div>
+  </button>
+
+  <!-- OUTPUT -->
+  <div id="output-section">
+
+    <div class="output-header">
+      <span class="output-title">UPDATE GENERATED</span>
+      <span class="output-meta" id="output-meta"></span>
+    </div>
+
+    <div class="stat-bar" id="stat-bar"></div>
+
+    <div class="split-panels">
+      <!-- Community Post -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title green">// Community Post</span>
+          <button class="copy-btn" id="copy-post-btn" onclick="copyPanel('post')">Copy</button>
+        </div>
+        <div class="panel-body" id="post-panel"></div>
+      </div>
+
+      <!-- Social Thread -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title blue">// X / Twitter Thread</span>
+          <button class="copy-btn" onclick="copyPanel('thread')">Copy All</button>
+        </div>
+        <div class="panel-body" id="thread-panel"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Built by <a href="#">Laurent</a> · Live Service Toolkit · Powered by Claude</p>
+    <p>App 03 / 05</p>
+  </footer>
+
+</div>
+
+<script>
+  function val(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+  function showError(msg) {
+    const el = document.getElementById('error-box');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function hideError() {
+    document.getElementById('error-box').style.display = 'none';
+  }
+
+  function getGameType() {
+    return document.querySelector('input[name="game-type"]:checked')?.value || 'game';
+  }
+
+  function getChangeTypes() {
+    const types = [];
+    if (document.getElementById('ct-new').checked) types.push('New Content');
+    if (document.getElementById('ct-fix').checked) types.push('Bug Fixes');
+    if (document.getElementById('ct-balance').checked) types.push('Balance Changes');
+    if (document.getElementById('ct-remove').checked) types.push('Removals / Deprecations');
+    if (document.getElementById('ct-event').checked) types.push('Limited Time Event');
+    return types.join(', ') || 'General Update';
+  }
+
+  function buildPrompt() {
+    const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return `You are a community manager and live service writer for a ${getGameType()}. You write update communications that players actually want to read — friendly, clear, specific, and written like a human who plays the game, not a corporate press release.
+
+GAME / PRODUCT: ${val('game-name') || 'the game'}
+VERSION: ${val('version') || 'latest update'}
+RELEASE DATE: ${val('release-date') || today}
+COMMUNITY PLATFORM: ${val('platform') || 'community forums / Discord'}
+CHANGE TYPES IN THIS UPDATE: ${getChangeTypes()}
+HERO ITEM TO HYPE: ${val('hero-item') || 'the most exciting change'}
+SOCIAL HANDLE: ${val('social-handle') || ''}
+
+RAW PATCH NOTES:
+${val('raw-notes')}
+
+YOUR TASK: Produce two outputs formatted as valid JSON — nothing before or after the JSON.
+
+OUTPUT FORMAT:
+{
+  "stats": {
+    "total_changes": <number of distinct changes>,
+    "sections": <number of content sections>,
+    "thread_tweets": <number of tweets in thread>
+  },
+  "post": {
+    "title": "Friendly, specific update title (not just 'Patch Notes v4.2')",
+    "version_line": "Version/date line",
+    "intro": "2–3 sentence warm intro. Lead with what players care about most. Sound like a person, not a changelog bot. Acknowledge if this was a bug-heavy patch or a big content drop.",
+    "sections": [
+      {
+        "type": "new|fix|balance|remove|event",
+        "title": "Section heading",
+        "items": ["Player-friendly description of change", "..."]
+      }
+    ],
+    "closing": "1–2 sentence friendly sign-off. Can tease what's coming next if relevant. Thank the community if bug fixes were driven by reports."
+  },
+  "thread": [
+    {
+      "tweet_num": 1,
+      "text": "Hook tweet — lead with the hero item or the biggest news. Use emojis sparingly (1–2 max). End with a hook to read on. Max 260 chars."
+    },
+    {
+      "tweet_num": 2,
+      "text": "..."
+    }
+  ]
+}
+
+RULES FOR THE COMMUNITY POST:
+- Write every change in plain language a player understands. "Reduced trade cooldown from 48h to 24h" not "adjusted TradeService timeout parameter"
+- Group changes logically by type using the sections array
+- Section types must be one of: new, fix, balance, remove, event
+- Items should be concise bullets — one change per item, 1–2 sentences max
+- Don't invent changes not in the raw notes
+- If a change seems technical/internal with no player impact, omit it
+
+RULES FOR THE TWITTER/X THREAD:
+- 4–6 tweets total
+- Tweet 1: Hook — best news first, create desire to read on
+- Tweet 2–4: Key highlights, one topic per tweet
+- Tweet 5 (optional): Bug fixes / QoL summary in one tweet
+- Last tweet: CTA — link to full notes, or "drop your questions below 👇"
+- Each tweet must be under 260 characters (count carefully)
+- Emojis: 1–2 per tweet maximum, relevant only
+- No hashtag spam — one hashtag max per tweet if used
+- Sound like a community manager, not a marketing bot
+- Include ${val('social-handle') ? val('social-handle') + ' voice' : 'a friendly brand voice'}`;
+  }
+
+  async function generate() {
+    hideError();
+
+    if (!val('game-name') || !val('raw-notes')) {
+      showError('Required: Game/Product Name and Raw Patch Notes.');
+      return;
+    }
+
+    const btn = document.getElementById('gen-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    document.getElementById('output-section').style.display = 'none';
+
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 2000,
+          messages: [{ role: 'user', content: buildPrompt() }]
+        })
+      });
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error || `Server error ${response.status}`);
+      }
+
+      const data = await response.json();
+      const rawText = data.content.map(b => b.text || '').join('');
+      const clean = rawText.replace(/```json|```/g, '').trim();
+      const parsed = JSON.parse(clean);
+
+      renderOutput(parsed);
+
+    } catch (err) {
+      if (err instanceof SyntaxError) {
+        showError('Could not parse AI response. Please try again.');
+      } else {
+        showError('Error: ' + err.message);
+      }
+    } finally {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  const sectionTypeMap = {
+    new:     { label: '✦ New Content',           cls: 'new' },
+    fix:     { label: '⬡ Bug Fixes & QoL',       cls: 'fix' },
+    balance: { label: '⇌ Balance Changes',        cls: 'balance' },
+    remove:  { label: '✕ Removed / Deprecated',  cls: 'remove' },
+    event:   { label: '★ Limited Time Event',     cls: 'event' }
+  };
+
+  function renderOutput(data) {
+    // Stat chips
+    const statBar = document.getElementById('stat-bar');
+    if (data.stats) {
+      statBar.innerHTML = [
+        { label: 'Changes', val: data.stats.total_changes },
+        { label: 'Sections', val: data.stats.sections },
+        { label: 'Tweets', val: data.stats.thread_tweets }
+      ].map(s => `
+        <div class="stat-chip">
+          <span class="stat-chip-label">${s.label}</span>
+          <span class="stat-chip-val">${s.val}</span>
+        </div>
+      `).join('');
+    }
+
+    // Community post
+    const post = data.post;
+    const postPanel = document.getElementById('post-panel');
+
+    const sectionsHtml = (post.sections || []).map(sec => {
+      const typeInfo = sectionTypeMap[sec.type] || { label: sec.title, cls: 'new' };
+      const itemsHtml = (sec.items || []).map(item =>
+        `<li>${esc(item)}</li>`
+      ).join('');
+      return `
+        <div class="change-section">
+          <span class="change-section-title ${typeInfo.cls}">${esc(typeInfo.label)}</span>
+          <ul class="change-list">${itemsHtml}</ul>
+        </div>
+      `;
+    }).join('');
+
+    postPanel.innerHTML = `
+      <div class="changelog-title">${esc(post.title)}</div>
+      <div class="changelog-version">${esc(post.version_line)}</div>
+      <div class="changelog-intro">${esc(post.intro)}</div>
+      ${sectionsHtml}
+      <div class="changelog-footer">${esc(post.closing)}</div>
+    `;
+
+    // Store plain text for copy
+    postPanel.dataset.plain = buildPlainPost(post);
+
+    // Twitter thread
+    const threadPanel = document.getElementById('thread-panel');
+    const tweets = data.thread || [];
+    let threadHtml = '<div class="tweet-thread">';
+    tweets.forEach((tw, i) => {
+      const charCount = (tw.text || '').length;
+      const isOver = charCount > 280;
+      threadHtml += `
+        <div class="tweet">
+          <div class="tweet-num">Tweet ${tw.tweet_num || i + 1} / ${tweets.length}</div>
+          <div class="tweet-text">${esc(tw.text)}</div>
+          <div class="tweet-char ${isOver ? 'over' : ''}">${charCount} / 280</div>
+        </div>
+        ${i < tweets.length - 1 ? '<div class="thread-connector"></div>' : ''}
+      `;
+    });
+    threadHtml += '</div>';
+    threadPanel.innerHTML = threadHtml;
+
+    // Store thread plain text
+    threadPanel.dataset.plain = tweets.map((tw, i) =>
+      `[${i + 1}/${tweets.length}]\n${tw.text}`
+    ).join('\n\n');
+
+    // Meta
+    document.getElementById('output-meta').textContent =
+      `${val('game-name')} · ${val('version') || 'latest'} · ${new Date().toLocaleDateString()}`;
+
+    const out = document.getElementById('output-section');
+    out.style.display = 'block';
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildPlainPost(post) {
+    let txt = `${post.title}\n${post.version_line}\n\n${post.intro}\n\n`;
+    (post.sections || []).forEach(sec => {
+      const typeInfo = sectionTypeMap[sec.type] || { label: sec.title };
+      txt += `${typeInfo.label}\n`;
+      (sec.items || []).forEach(item => { txt += `• ${item}\n`; });
+      txt += '\n';
+    });
+    txt += post.closing;
+    return txt;
+  }
+
+  function copyPanel(panel) {
+    const el = panel === 'post'
+      ? document.getElementById('post-panel')
+      : document.getElementById('thread-panel');
+    const text = el.dataset.plain || el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = panel === 'post'
+        ? document.getElementById('copy-post-btn')
+        : document.querySelector('#thread-panel').closest('.panel').querySelector('.copy-btn');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = orig, 2000);
+    });
+  }
+</script>
+</body>
+</html>
