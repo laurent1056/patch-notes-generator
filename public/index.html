@@ -8,23 +8,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d0f12;
-    --surface: #13161b;
-    --surface2: #1c2028;
-    --surface3: #242830;
-    --border: #2c3140;
-    --border2: #363d50;
-    --text: #e2e8f0;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --surface3: #e2e8f0;
+    --border: #cbd5e1;
+    --border2: #94a3b8;
+    --text: #1e293b;
     --muted: #64748b;
-    --muted2: #8892a4;
-    --green: #4ade80;
-    --green-dim: #166534;
-    --blue: #60a5fa;
-    --blue-dim: #1e3a5f;
-    --amber: #fbbf24;
-    --amber-dim: #78350f;
-    --red: #f87171;
-    --purple: #c084fc;
+    --muted2: #475569;
+    --green: #16a34a;
+    --green-dim: #dcfce7;
+    --blue: #2563eb;
+    --blue-dim: #dbeafe;
+    --amber: #d97706;
+    --amber-dim: #fef3c7;
+    --red: #dc2626;
+    --purple: #9333ea;
     --display: 'Bebas Neue', sans-serif;
     --body: 'Space Grotesk', sans-serif;
     --mono: 'JetBrains Mono', monospace;
@@ -40,7 +40,7 @@
     overflow-x: hidden;
   }
 
-  /* scanline overlay */
+  /* subtle pattern overlay */
   body::after {
     content: '';
     position: fixed;
@@ -49,8 +49,8 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(0,0,0,0.03) 2px,
-      rgba(0,0,0,0.03) 4px
+      rgba(0,0,0,0.01) 2px,
+      rgba(0,0,0,0.01) 4px
     );
     pointer-events: none;
     z-index: 100;
@@ -228,7 +228,7 @@
 
   input[type="text"]::placeholder,
   textarea::placeholder {
-    color: #2c3140;
+    color: #9ca3af;
     font-size: 13px;
   }
 
